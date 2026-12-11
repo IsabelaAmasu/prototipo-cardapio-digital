@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Categorias</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <header class="admin-header">
+    <h1 class="admin-header__title">Categorias</h1>
+    <button class="admin-header__logout" onclick="handleLogout()">Sair</button>
+  </header>
+
+  <nav class="admin-tabbar">
+    <a class="admin-tabbar__link" href="dashboard.html">Dashboard</a>
+    <a class="admin-tabbar__link" href="products.html">Produtos</a>
+    <a class="admin-tabbar__link is-active" href="categories.html">Categorias</a>
+    <a class="admin-tabbar__link" href="settings.html">Estabelecimento</a>
+  </nav>
+
+  <main class="admin-main">
+
+    <section class="card">
+      <h2 class="section-title">Nova categoria</h2>
+      <form id="new-category-form">
+        <div class="form-row-inline">
+          <input class="form-input" type="text" id="new-category-name" placeholder="Nome da categoria" required />
+          <button type="submit" class="btn btn--primary" style="flex-shrink:0;">Criar</button>
+        </div>
+      </form>
+    </section>
+
+    <p class="empty-state" id="categories-loading">Carregando categorias...</p>
+    <div id="categories-list"></div>
+
+  </main>
+
+  <!-- MODAL: editar nome da categoria -->
+  <div class="modal-overlay" id="edit-category-modal" hidden>
+    <div class="modal-box">
+      <h3 class="modal-box__title">Editar categoria</h3>
+      <div class="form-group">
+        <label class="form-label" for="edit-category-name">Nome</label>
+        <input class="form-input" type="text" id="edit-category-name" />
+      </div>
+      <div class="modal-box__actions">
+        <button class="btn" id="cancel-edit-category-btn">Cancelar</button>
+        <button class="btn btn--primary" id="confirm-edit-category-btn">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: confirmar exclusão -->
+  <div class="modal-overlay" id="delete-category-modal" hidden>
+    <div class="modal-box">
+      <h3 class="modal-box__title">Excluir categoria?</h3>
+      <p class="modal-box__text" id="delete-category-text"></p>
+      <div class="modal-box__actions">
+        <button class="btn" id="cancel-delete-category-btn">Cancelar</button>
+        <button class="btn btn--danger" id="confirm-delete-category-btn">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- Template de item de categoria -->
+  <template id="category-item-template">
+    <div class="card category-item">
+      <div class="product-row" style="border:none;padding:0;margin:0;">
+        <div class="product-row__info">
+          <p class="product-row__name category-item__name"></p>
+          <p class="product-row__desc category-item__count"></p>
+        </div>
+        <div class="product-row__actions">
+          <button class="btn btn--sm move-up-btn" title="Mover para cima">▲</button>
+          <button class="btn btn--sm move-down-btn" title="Mover para baixo">▼</button>
+        </div>
+      </div>
+      <div class="form-row-inline" style="margin-top:10px;">
+        <button class="btn btn--sm btn--block add-product-btn">+ Produto</button>
+        <button class="btn btn--sm btn--block edit-category-btn">Editar</button>
+        <button class="btn btn--sm btn--danger btn--block delete-category-btn">Excluir</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="../config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/admin-categories.js"></script>
+</body>
+</html>

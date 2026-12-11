@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Dashboard</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <header class="admin-header">
+    <h1 class="admin-header__title">Dashboard</h1>
+    <button class="admin-header__logout" onclick="handleLogout()">Sair</button>
+  </header>
+
+  <nav class="admin-tabbar">
+    <a class="admin-tabbar__link is-active" href="dashboard.html">Dashboard</a>
+    <a class="admin-tabbar__link" href="products.html">Produtos</a>
+    <a class="admin-tabbar__link" href="categories.html">Categorias</a>
+    <a class="admin-tabbar__link" href="settings.html">Estabelecimento</a>
+  </nav>
+
+  <main class="admin-main">
+    <section class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-card__value" id="stat-total-products">—</p>
+        <p class="stat-card__label">Produtos</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-card__value" id="stat-total-categories">—</p>
+        <p class="stat-card__label">Categorias</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-card__value" id="stat-available-products">—</p>
+        <p class="stat-card__label">Disponíveis</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-card__value" id="stat-unavailable-products">—</p>
+        <p class="stat-card__label">Indisponíveis</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Atalhos</h2>
+      <div class="quick-links">
+        <a class="btn btn--primary btn--block" href="products.html?new=1">+ Adicionar produto</a>
+        <a class="btn btn--block" href="products.html">Ver todos os produtos</a>
+        <a class="btn btn--block" href="categories.html">Gerenciar categorias</a>
+        <a class="btn btn--block" href="settings.html">Editar informações do estabelecimento</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="../config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

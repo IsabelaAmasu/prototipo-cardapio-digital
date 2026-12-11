@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cardápio Digital</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="header">
+    <div class="header__brand">
+      <div class="logo-placeholder" id="logo-placeholder">LOGO</div>
+      <div class="header__text">
+        <h1 class="header__name" id="establishment-name">NOME DO ESTABELECIMENTO</h1>
+        <p class="header__subtitle" id="establishment-subtitle" hidden></p>
+      </div>
+    </div>
+    <a href="#" class="icon-btn" id="header-instagram-btn" target="_blank" rel="noopener" aria-label="Instagram">
+      IG
+    </a>
+  </header>
+
+  <!-- BANNER -->
+  <section class="banner" id="banner">
+    <div class="banner__placeholder" id="banner-placeholder">
+      FOTO DO ESTABELECIMENTO
+    </div>
+    <div class="banner__overlay">
+      <p class="banner__welcome">BEM-VINDO AO NOSSO CARDÁPIO</p>
+    </div>
+  </section>
+
+  <!-- NAVEGAÇÃO POR CATEGORIAS -->
+  <nav class="category-nav" id="category-nav" aria-label="Categorias do cardápio">
+    <!-- Botões de categoria inseridos dinamicamente via JS -->
+  </nav>
+
+  <!-- CONTEÚDO DO CARDÁPIO -->
+  <main class="menu-content" id="menu-content">
+    <p class="state-message" id="loading-message">Carregando cardápio...</p>
+  </main>
+
+  <!-- BOTÃO FLUTUANTE INSTAGRAM -->
+  <a href="#" class="floating-instagram" id="floating-instagram-btn" target="_blank" rel="noopener">
+    Siga no Instagram
+  </a>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+    <p class="footer__name" id="footer-name">NOME DO ESTABELECIMENTO</p>
+    <p class="footer__line" id="footer-address">Endereço não informado</p>
+    <p class="footer__line" id="footer-phone">Contato não informado</p>
+    <a href="#" class="footer__instagram" id="footer-instagram-btn" target="_blank" rel="noopener">
+      @instagram
+    </a>
+  </footer>
+
+  <!-- ACESSO DISCRETO AO PAINEL ADMINISTRATIVO -->
+  <a
+    href="../admin/"
+    class="admin-access-btn"
+    id="admin-access-btn"
+    aria-label="Acessar painel administrativo"
+    title="Painel administrativo"
+  >⚙</a>
+
+  <!-- TEMPLATE de card de produto (usado pelo JS) -->
+  <template id="product-card-template">
+    <article class="product-card">
+      <div class="product-card__image-wrapper">
+        <img class="product-card__image" alt="" />
+      </div>
+      <div class="product-card__info">
+        <h3 class="product-card__name"></h3>
+        <p class="product-card__description"></p>
+        <p class="product-card__price"></p>
+      </div>
+    </article>
+  </template>
+
+  <!-- TEMPLATE de seção de categoria -->
+  <template id="category-section-template">
+    <section class="category-section">
+      <h2 class="category-section__title"></h2>
+      <div class="category-section__grid"></div>
+    </section>
+  </template>
+
+  <!-- Supabase JS (UMD, versão fixa) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="../config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

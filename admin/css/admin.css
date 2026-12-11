@@ -1,0 +1,580 @@
+/* =========================================================
+   RESET E VARIÁVEIS — visual neutro (wireframe de alta fidelidade)
+   ========================================================= */
+:root {
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-border: #e0e0e0;
+  --color-text: #2b2b2b;
+  --color-text-muted: #6b6b6b;
+  --color-placeholder-bg: #d9d9d9;
+  --color-placeholder-text: #6b6b6b;
+  --color-accent: #4a4a4a;
+  --color-accent-contrast: #ffffff;
+  --color-danger: #a33333;
+  --color-success: #2f7a3d;
+  --radius: 8px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  overflow-x: hidden; /* evita rolagem horizontal indesejada da página no mobile */
+}
+
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; }
+
+/* =========================================================
+   LAYOUT GERAL DO ADMIN
+   ========================================================= */
+.admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-header__title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.admin-header__logout {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-danger);
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+}
+
+.admin-tabbar {
+  position: sticky;
+  top: 49px;
+  z-index: 19;
+  display: flex;
+  overflow-x: auto;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  -webkit-overflow-scrolling: touch; /* permite rolar com o dedo no mobile */
+  scrollbar-width: none; /* Firefox: esconde a barra de rolagem cinza */
+  -ms-overflow-style: none; /* versões antigas do Edge/IE */
+}
+
+/* Chrome / Safari / navegadores baseados em WebKit */
+.admin-tabbar::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-tabbar__link {
+  flex: 1;
+  min-width: 90px;
+  text-align: center;
+  padding: 12px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  border-bottom: 3px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.admin-tabbar__link.is-active {
+  color: var(--color-text);
+  border-bottom-color: var(--color-accent);
+}
+
+.admin-main {
+  padding: var(--spacing-md);
+  max-width: 720px;
+  margin: 0 auto;
+  padding-bottom: 64px;
+}
+
+/* =========================================================
+   COMPONENTES GERAIS
+   ========================================================= */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 var(--spacing-sm) 0;
+  color: var(--color-text);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.btn--danger {
+  background: var(--color-surface);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.btn--block { width: 100%; }
+
+.btn--sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+}
+
+.btn[disabled] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Grid de estatísticas no dashboard */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--spacing-md);
+  text-align: center;
+}
+
+.stat-card__value {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.stat-card__label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin: 4px 0 0 0;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.quick-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* =========================================================
+   FORMULÁRIOS
+   ========================================================= */
+.form-group {
+  margin-bottom: var(--spacing-md);
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--color-text);
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.form-textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* Input de arquivo (upload de fotos) — o navegador desenha um botão +
+   um texto "Nenhum arquivo escolhido" que, sem estilização, fica feio e
+   estoura a largura em telas pequenas. Aqui deixamos o botão consistente
+   com o resto do painel.
+   Truque para remover o texto "Nenhum arquivo escolhido": zeramos o
+   font-size do input inteiro (isso colapsa esse texto nativo pra largura
+   zero, em qualquer situação em que ele apareça) e devolvemos o tamanho
+   da fonte só dentro do botão, via ::file-selector-button. */
+.form-input[type="file"] {
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 0;
+  color: transparent;
+  display: flex;
+  align-items: center;
+}
+
+.form-input[type="file"]::file-selector-button,
+.form-input[type="file"]::-webkit-file-upload-button {
+  min-height: 44px;
+  border: none;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.form-input[type="file"]::file-selector-button:hover,
+.form-input[type="file"]::-webkit-file-upload-button:hover {
+  opacity: 0.9;
+}
+
+/* Botões "Remover foto / Remover logo / Remover banner" — alinhados em
+   altura, raio de borda, peso e tamanho de fonte com o botão "Escolher
+   arquivo" acima deles, para não parecerem desnivelados. Mantemos a cor
+   de alerta (vermelho) só para deixar claro que é uma ação destrutiva. */
+#remove-product-image-btn,
+#remove-logo-btn,
+#remove-banner-btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius);
+}
+
+.form-hint {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+/* Esconde o texto de dica ("Selecione uma foto da galeria...") que fica
+   logo abaixo do botão "Escolher arquivo", em qualquer campo de upload de
+   imagem (foto do produto, logo, banner). Não afeta outras dicas do
+   formulário (como a do campo de subtítulo), pois essas não ficam dentro
+   de um form-group que também contenha um input de arquivo. */
+.form-group:has(input[type="file"]) .form-hint {
+  display: none;
+}
+
+.form-error {
+  font-size: 12.5px;
+  color: var(--color-danger);
+  margin-top: 4px;
+}
+
+.form-row-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.switch-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.image-preview {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius);
+  background: var(--color-placeholder-bg);
+  color: var(--color-placeholder-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  text-align: center;
+  overflow: hidden;
+  margin-bottom: var(--spacing-sm);
+}
+
+.image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================================================
+   LISTAGEM DE PRODUTOS / CATEGORIAS
+   ========================================================= */
+.category-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.category-group__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+}
+
+.category-group__title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+.product-row {
+  display: flex;
+  gap: var(--spacing-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+  align-items: center;
+}
+
+.product-row__thumb {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius);
+  background: var(--color-placeholder-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 8px;
+  color: var(--color-placeholder-text);
+  text-align: center;
+}
+
+.product-row__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-row__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-row__name {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 2px 0;
+}
+
+.product-row__desc {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin: 0 0 2px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-row__price {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.product-row__actions {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.tag--available {
+  background: #e4f3e6;
+  color: var(--color-success);
+}
+
+.tag--unavailable {
+  background: #f5e4e4;
+  color: var(--color-danger);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 13.5px;
+  padding: var(--spacing-lg) 0;
+}
+
+.toast {
+  position: fixed;
+  left: var(--spacing-md);
+  right: var(--spacing-md);
+  bottom: var(--spacing-md);
+  z-index: 50;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.toast--success { background: #e4f3e6; color: var(--color-success); }
+.toast--error { background: #f5e4e4; color: var(--color-danger); }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 60;
+}
+
+/* IMPORTANTE: sem esta regra, o atributo HTML "hidden" não consegue
+   esconder o modal, porque ".modal-overlay { display: flex }" tem
+   precedência sobre o estilo padrão do navegador para [hidden].
+   Isso fazia o modal aparecer sempre visível e "travado". */
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-box {
+  background: var(--color-surface);
+  width: 100%;
+  max-width: 480px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.modal-box__title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.modal-box__text {
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+  margin: 0 0 var(--spacing-md) 0;
+}
+
+.modal-box__actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.modal-box__actions .btn { flex: 1; }
+
+.login-wrapper {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+}
+
+.back-to-menu-link {
+  position: absolute;
+  top: var(--spacing-md);
+  left: var(--spacing-md);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  padding: 8px 4px;
+}
+
+.back-to-menu-link:hover,
+.back-to-menu-link:focus-visible {
+  color: var(--color-text);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 360px;
+}
+
+.login-card__title {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+.login-card__subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin: 0 0 var(--spacing-lg) 0;
+}
+
+/* =========================================================
+   TABLET / DESKTOP (adaptação feita DEPOIS do mobile)
+   ========================================================= */
+@media (min-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 960px) {
+  .admin-main { max-width: 960px; }
+}

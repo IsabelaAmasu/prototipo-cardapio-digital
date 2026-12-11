@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Produtos</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <header class="admin-header">
+    <h1 class="admin-header__title">Produtos</h1>
+    <button class="admin-header__logout" onclick="handleLogout()">Sair</button>
+  </header>
+
+  <nav class="admin-tabbar">
+    <a class="admin-tabbar__link" href="dashboard.html">Dashboard</a>
+    <a class="admin-tabbar__link is-active" href="products.html">Produtos</a>
+    <a class="admin-tabbar__link" href="categories.html">Categorias</a>
+    <a class="admin-tabbar__link" href="settings.html">Estabelecimento</a>
+  </nav>
+
+  <main class="admin-main">
+
+    <!-- ===================== VISTA: LISTAGEM ===================== -->
+    <section id="view-list">
+      <button type="button" class="btn btn--primary btn--block" id="open-new-product-btn" style="margin-bottom: 16px;">
+        + Adicionar produto
+      </button>
+
+      <p class="empty-state" id="products-loading">Carregando produtos...</p>
+      <div id="products-by-category"></div>
+    </section>
+
+    <!-- ===================== VISTA: FORMULÁRIO ===================== -->
+    <section id="view-form" hidden>
+      <div class="card">
+        <h2 class="section-title" id="form-title">Adicionar produto</h2>
+
+        <form id="product-form" novalidate>
+          <input type="hidden" id="product-id" />
+
+          <div class="form-group">
+            <label class="form-label" for="product-image-input">Foto do produto</label>
+            <div class="image-preview" id="product-image-preview">FOTO DO PRODUTO</div>
+            <input class="form-input" type="file" id="product-image-input" accept="image/*" />
+            <p class="form-hint">Selecione uma foto da galeria do celular ou do computador.</p>
+            <button type="button" class="btn btn--sm btn--danger" id="remove-product-image-btn" style="margin-top:8px;" hidden>
+              Remover foto
+            </button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="product-name">Nome do produto</label>
+            <input class="form-input" type="text" id="product-name" placeholder="NOME DO PRODUTO" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="product-description">Descrição</label>
+            <textarea class="form-textarea" id="product-description" placeholder="DESCRIÇÃO DO PRODUTO"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="product-price">Preço (R$)</label>
+            <input class="form-input" type="number" id="product-price" placeholder="0,00" min="0" step="0.01" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="product-category">Categoria</label>
+            <select class="form-select" id="product-category" required></select>
+          </div>
+
+          <div class="form-group">
+            <div class="switch-field">
+              <label class="form-label" for="product-available" style="margin-bottom:0;">Disponível no cardápio</label>
+              <input type="checkbox" id="product-available" checked />
+            </div>
+          </div>
+
+          <p class="form-error" id="product-form-error" hidden></p>
+
+          <div class="form-row-inline">
+            <button type="button" class="btn btn--block" id="cancel-form-btn">Cancelar</button>
+            <button type="submit" class="btn btn--primary btn--block" id="save-product-btn">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE CONFIRMAÇÃO DE EXCLUSÃO -->
+  <div class="modal-overlay" id="delete-modal" hidden>
+    <div class="modal-box">
+      <h3 class="modal-box__title">Excluir produto?</h3>
+      <p class="modal-box__text">Esta ação não pode ser desfeita. O produto será removido permanentemente do cardápio.</p>
+      <div class="modal-box__actions">
+        <button class="btn" id="cancel-delete-btn">Cancelar</button>
+        <button class="btn btn--danger" id="confirm-delete-btn">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- Template de grupo de categoria na listagem -->
+  <template id="category-group-template">
+    <div class="category-group">
+      <div class="category-group__header">
+        <h3 class="category-group__title"></h3>
+      </div>
+      <div class="category-group__list"></div>
+    </div>
+  </template>
+
+  <!-- Template de linha de produto na listagem -->
+  <template id="product-row-template">
+    <div class="product-row">
+      <div class="product-row__thumb">FOTO</div>
+      <div class="product-row__info">
+        <p class="product-row__name"></p>
+        <p class="product-row__desc"></p>
+        <p class="product-row__price"></p>
+        <span class="tag"></span>
+      </div>
+      <div class="product-row__actions">
+        <button class="btn btn--sm edit-btn">Editar</button>
+        <button class="btn btn--sm btn--danger delete-btn">Excluir</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="../config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/admin-products.js"></script>
+</body>
+</html>

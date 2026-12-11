@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Estabelecimento</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <header class="admin-header">
+    <h1 class="admin-header__title">Estabelecimento</h1>
+    <button class="admin-header__logout" onclick="handleLogout()">Sair</button>
+  </header>
+
+  <nav class="admin-tabbar">
+    <a class="admin-tabbar__link" href="dashboard.html">Dashboard</a>
+    <a class="admin-tabbar__link" href="products.html">Produtos</a>
+    <a class="admin-tabbar__link" href="categories.html">Categorias</a>
+    <a class="admin-tabbar__link is-active" href="settings.html">Estabelecimento</a>
+  </nav>
+
+  <main class="admin-main">
+    <form id="settings-form" class="card" novalidate>
+
+      <h2 class="section-title">Identidade</h2>
+
+      <div class="form-group">
+        <label class="form-label" for="logo-input">Logotipo</label>
+        <div class="image-preview" id="logo-preview" style="max-width:120px;">LOGO</div>
+        <input class="form-input" type="file" id="logo-input" accept="image/*" />
+        <button type="button" class="btn btn--sm btn--danger" id="remove-logo-btn" style="margin-top:8px;" hidden>
+          Remover logo
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="banner-input">Imagem do banner</label>
+        <div class="image-preview" id="banner-preview" style="max-width:100%; aspect-ratio:16/9;">FOTO DO ESTABELECIMENTO</div>
+        <input class="form-input" type="file" id="banner-input" accept="image/*" />
+        <button type="button" class="btn btn--sm btn--danger" id="remove-banner-btn" style="margin-top:8px;" hidden>
+          Remover banner
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="name-input">Nome do estabelecimento</label>
+        <input class="form-input" type="text" id="name-input" placeholder="NOME DO ESTABELECIMENTO" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="subtitle-input">Subtítulo (opcional)</label>
+        <input class="form-input" type="text" id="subtitle-input" placeholder="Ex: Porções, queijos e bebidas" maxlength="80" />
+        <p class="form-hint">Aparece em letras menores, logo abaixo do nome, no topo do cardápio público.</p>
+      </div>
+
+      <h2 class="section-title" style="margin-top:24px;">Contato</h2>
+
+      <div class="form-group">
+        <label class="form-label" for="instagram-input">Link do Instagram</label>
+        <input class="form-input" type="url" id="instagram-input" placeholder="https://instagram.com/seu-usuario" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="phone-input">Telefone / contato</label>
+        <input class="form-input" type="text" id="phone-input" placeholder="(00) 00000-0000" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="address-input">Endereço</label>
+        <textarea class="form-textarea" id="address-input" placeholder="Endereço completo"></textarea>
+      </div>
+
+      <p class="form-error" id="settings-form-error" hidden></p>
+
+      <button type="submit" class="btn btn--primary btn--block" id="save-settings-btn">
+        Salvar alterações
+      </button>
+    </form>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="../config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/admin-settings.js"></script>
+</body>
+</html>

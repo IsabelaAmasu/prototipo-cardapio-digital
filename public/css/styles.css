@@ -1,0 +1,433 @@
+/* =========================================================
+   RESET E VARIÁVEIS — visual neutro (wireframe de alta fidelidade)
+   ========================================================= */
+:root {
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-border: #e0e0e0;
+  --color-text: #2b2b2b;
+  --color-text-muted: #6b6b6b;
+  --color-placeholder-bg: #d9d9d9;
+  --color-placeholder-text: #6b6b6b;
+  --color-accent: #4a4a4a;
+  --color-accent-contrast: #ffffff;
+  --radius: 8px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  -webkit-text-size-adjust: 100%;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+button { font-family: inherit; }
+
+/* =========================================================
+   CABEÇALHO
+   ========================================================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.logo-placeholder {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-placeholder-bg);
+  color: var(--color-placeholder-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.logo-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.header__text {
+  min-width: 0;
+}
+
+.header__name {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header__subtitle {
+  margin: 1px 0 0 0;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon-btn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   BANNER
+   ========================================================= */
+.banner {
+  position: relative;
+}
+
+.banner__placeholder {
+  width: 100%;
+  height: 160px;
+  background: var(--color-placeholder-bg);
+  color: var(--color-placeholder-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.banner__placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner__overlay {
+  padding: var(--spacing-md);
+  text-align: center;
+}
+
+.banner__welcome {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* =========================================================
+   NAVEGAÇÃO POR CATEGORIAS
+   ========================================================= */
+.category-nav {
+  position: sticky;
+  top: 57px; /* altura aproximada do header */
+  z-index: 15;
+  display: flex;
+  justify-content: safe center;
+  gap: var(--spacing-sm);
+  overflow-x: auto;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.category-nav::-webkit-scrollbar { display: none; }
+
+.category-nav__btn {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  min-height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.category-nav__btn.is-active {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border-color: var(--color-accent);
+}
+
+/* =========================================================
+   CONTEÚDO / SEÇÕES DE CATEGORIA
+   ========================================================= */
+.menu-content {
+  padding: var(--spacing-md);
+  padding-bottom: var(--spacing-xl);
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.state-message {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  padding: var(--spacing-xl) 0;
+}
+
+.category-section {
+  margin-bottom: var(--spacing-lg);
+  scroll-margin-top: 110px;
+}
+
+.category-section__title {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+  margin: 0 0 var(--spacing-sm) 0;
+  padding-bottom: var(--spacing-xs);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.category-section__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-sm);
+}
+
+/* =========================================================
+   CARD DE PRODUTO
+   ========================================================= */
+.product-card {
+  display: flex;
+  gap: var(--spacing-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--spacing-sm);
+}
+
+.product-card__image-wrapper {
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-placeholder-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card__image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card__image-wrapper .image-fallback-text {
+  font-size: 9px;
+  color: var(--color-placeholder-text);
+  text-align: center;
+  padding: 4px;
+}
+
+.product-card__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.product-card__name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.product-card__description {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-card__price {
+  margin: 4px 0 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.product-card.is-unavailable {
+  opacity: 0.5;
+}
+
+.product-card__unavailable-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #a33;
+}
+
+/* =========================================================
+   BOTÃO FLUTUANTE INSTAGRAM
+   ========================================================= */
+.floating-instagram {
+  position: fixed;
+  bottom: var(--spacing-md);
+  right: var(--spacing-md);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  z-index: 25;
+}
+
+/* =========================================================
+   ACESSO DISCRETO AO PAINEL ADMINISTRATIVO (engrenagem)
+   ========================================================= */
+.admin-access-btn {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  z-index: 25;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: transform 0.25s ease;
+}
+
+/* No mobile, em vez de "flutuar" com uma margem (igual ao botão do
+   Instagram), ela fica fixa coladinha no canto inferior esquerdo da tela —
+   e some (desliza pra fora) enquanto a pessoa está rolando a página, pra
+   não ficar sobrepondo os cards de produto. No desktop nada disso se aplica:
+   ela continua sempre visível e flutuante. */
+@media (max-width: 640px) {
+  .admin-access-btn,
+  .admin-access-btn.is-scrolling {
+    position: static;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 0 10px 0 0;
+    box-shadow: none;
+    transform: none;
+    translate: none;
+    transition: none;
+    animation: none;
+  }
+}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+.footer {
+  text-align: center;
+  padding: var(--spacing-xl) var(--spacing-md) 64px;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer__name {
+  font-weight: 700;
+  font-size: 14px;
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+.footer__line {
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+  margin: 2px 0;
+}
+
+.footer__instagram {
+  display: inline-block;
+  margin-top: var(--spacing-sm);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+/* =========================================================
+   TABLET / DESKTOP (adaptação feita DEPOIS do mobile)
+   ========================================================= */
+@media (min-width: 640px) {
+  .banner__placeholder { height: 220px; }
+
+  .category-section__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .menu-content { max-width: 960px; }
+
+  .category-section__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .banner__placeholder { height: 280px; }
+}
